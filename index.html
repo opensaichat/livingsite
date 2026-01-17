@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LivingSite — живой сайт</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      transition: background 1s, color 1s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      background: rgba(0,0,0,0.3);
+      padding: 32px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 { margin-top: 0; }
+
+    .stats {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .time {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .mood {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <h1>🌍 LivingSite</h1>
+    <p>Этот сайт живёт своей жизнью</p>
+
+    <div class="time" id="time"></div>
+    <div class="mood" id="mood"></div>
+
+    <div class="stats">
+      <div class="card">День недели<br><strong id="day"></strong></div>
+      <div class="card">Состояние<br><strong id="state"></strong></div>
+      <div class="card">Сезон<br><strong id="season"></strong></div>
+      <div class="card">Активность<br><strong id="activity"></strong></div>
+    </div>
+  </div>
+
+  <script>
+    function update() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const timeEl = document.getElementById('time');
+      const moodEl = document.getElementById('mood');
+
+      timeEl.textContent = `${hours}:${minutes}`;
+
+      let bg, color, mood, state;
+
+      if (hours >= 6 && hours < 12) {
+        bg = 'linear-gradient(135deg, #fbbf24, #fde68a)';
+        color = '#1f2937';
+        mood = 'Утро. Сайт просыпается ☀️';
+        state = 'Пробуждение';
+      } else if (hours >= 12 && hours < 18) {
+        bg = 'linear-gradient(135deg, #38bdf8, #0ea5e9)';
+        color = '#020617';
+        mood = 'День. Максимальная активность 🚀';
+        state = 'Активен';
+      } else if (hours >= 18 && hours < 22) {
+        bg = 'linear-gradient(135deg, #fb7185, #f43f5e)';
+        color = '#020617';
+        mood = 'Вечер. Спокойствие 🌇';
+        state = 'Замедление';
+      } else {
+        bg = 'linear-gradient(135deg, #020617, #020617)';
+        color = '#e5e7eb';
+        mood = 'Ночь. Сайт отдыхает 🌙';
+        state = 'Сон';
+      }
+
+      document.body.style.background = bg;
+      document.body.style.color = color;
+      moodEl.textContent = mood;
+      document.getElementById('state').textContent = state;
+
+      const days = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+      document.getElementById('day').textContent = days[now.getDay()];
+
+      const month = now.getMonth();
+      const season = month <= 1 || month === 11 ? 'Зима ❄️'
+        : month <= 4 ? 'Весна 🌱'
+        : month <= 7 ? 'Лето 🌞'
+        : 'Осень 🍂';
+      document.getElementById('season').textContent = season;
+
+      const activity = hours >= 9 && hours <= 21 ? 'Высокая' : 'Низкая';
+      document.getElementById('activity').textContent = activity;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+
+</body>
+</html>
